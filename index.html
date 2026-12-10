@@ -1,11 +1,135 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1422"><link rel="manifest" href="manifest.webmanifest"><title>GOLD AI ANALYZER PRO</title><style>
-:root{color-scheme:dark;--bg:#0b1422;--p:#142238;--line:#2b405a;--muted:#a7b8cc;--gold:#f2c66d;--green:#36d399;--red:#fb7185}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef4fb;font:15px system-ui}header{position:sticky;top:0;background:#0b1422ee;padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);z-index:3}.brand{font-weight:900;letter-spacing:.5px}.brand span{color:var(--gold)}main{max-width:1000px;margin:auto;padding:14px;display:grid;gap:13px}.card{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:15px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.muted{color:var(--muted)}.gold{color:var(--gold);font-size:30px;font-weight:800}.pill,button,select{border:1px solid var(--line);background:#20334c;color:white;border-radius:10px;padding:9px 12px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#1b2d44;padding:12px;border-radius:11px}.stat b{display:block;margin-top:5px;font-size:18px}.chart{height:390px;overflow:hidden;border-radius:10px}.chart iframe{width:100%;height:100%;border:0}.notice{border-left:3px solid var(--gold);background:#29251d;padding:10px;border-radius:7px;color:#f4dfb4;font-size:13px}input{width:100%;background:#0b1727;color:white;border:1px solid var(--line);border-radius:9px;padding:11px}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}label{display:block;font-size:12px;color:var(--muted);margin:8px 0 5px}footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}@media(max-width:600px){.chart{height:340px}.fields{grid-template-columns:1fr}header{padding-top:calc(12px + env(safe-area-inset-top))}}</style></head><body>
-<header><div class="brand">GOLD <span>AI</span> ANALYZER PRO</div><div class="row"><span class="pill">OANDA:XAUUSD</span><button id="lang">ខ្មែរ / EN</button></div></header>
-<main><section class="card"><div class="row"><div><div class="muted" data-en="MARKET OVERVIEW" data-km="ទិដ្ឋភាពទីផ្សារ">ទិដ្ឋភាពទីផ្សារ</div><div class="gold">XAUUSD</div><div class="muted">TradingView · OANDA</div></div><span class="pill">M15 · H1 · H4</span></div><p class="notice" data-en="Live chart when online. No real signal until a verified alert connection is configured." data-km="ក្រាហ្វបង្ហាញពេលមានអ៊ីនធឺណិត។ មិនទាន់មានសញ្ញាពិតទេ រហូតដល់ភ្ជាប់ Alert Server។">ក្រាហ្វបង្ហាញពេលមានអ៊ីនធឺណិត។ មិនទាន់មានសញ្ញាពិតទេ រហូតដល់ភ្ជាប់ Alert Server។</p></section>
-<section class="card"><div class="row"><h3 data-en="TradingView Chart" data-km="ក្រាហ្វ TradingView">ក្រាហ្វ TradingView</h3><select id="tf"><option value="15">M15</option><option value="60">H1</option><option value="240">H4</option><option value="5">M5</option></select></div><div class="chart"><iframe id="tv" title="OANDA XAUUSD chart" src="https://www.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=15&theme=dark&style=1&timezone=Asia%2FPhnom_Penh&hide_top_toolbar=1&symboledit=0&saveimage=0&toolbarbg=0b1422&withdateranges=1"></iframe></div></section>
-<section class="card"><div class="row"><h3 data-en="AI Analysis" data-km="ការវិភាគ AI">ការវិភាគ AI</h3><span class="pill" id="conn">DEMO / NOT CONNECTED</span></div><div class="grid"><div class="stat"><span class="muted">H4 / H1 Trend</span><b id="trend">—</b></div><div class="stat"><span class="muted">Latest Signal</span><b id="side" style="color:#f2c66d">NO SIGNAL</b></div><div class="stat"><span class="muted">BOS / CHoCH</span><b id="structure">—</b></div><div class="stat"><span class="muted">Liquidity / FVG</span><b id="liq">—</b></div></div><p class="muted" id="updated">No verified alert received.</p></section>
-<section class="card"><h3 data-en="Trade Levels" data-km="តម្លៃជួញដូរ">តម្លៃជួញដូរ</h3><div class="fields"><div><label>Entry</label><input id="entry" readonly placeholder="—"></div><div><label>Stop Loss</label><input id="sl" readonly placeholder="—"></div><div><label>Take Profit</label><input id="tp" readonly placeholder="—"></div></div><p class="muted" data-en="Levels appear only after a TradingView alert reaches your backend." data-km="Entry, SL, TP បង្ហាញក្រោយ Server ទទួល TradingView Alert។">Entry, SL, TP បង្ហាញក្រោយ Server ទទួល TradingView Alert។</p><button id="refresh" data-en="Refresh signal" data-km="ធ្វើបច្ចុប្បន្នភាពសញ្ញា">ធ្វើបច្ចុប្បន្នភាពសញ្ញា</button></section>
-<section class="card"><h3 data-en="Connect alert server" data-km="ភ្ជាប់ Alert Server">ភ្ជាប់ Alert Server</h3><label>Backend HTTPS URL</label><input id="api" placeholder="https://your-server.example"><p><button id="save" data-en="Save server" data-km="រក្សាទុក Server">រក្សាទុក Server</button> <span id="msg" class="muted"></span></p><p class="muted" data-en="A public HTTPS backend and TradingView webhook are required for real BUY/SELL alerts. Never enter your broker password here." data-km="ត្រូវការ Backend HTTPS និង TradingView Webhook ដើម្បីទទួល BUY/SELL ពិត។ កុំបញ្ចូលលេខសម្ងាត់ Broker នៅទីនេះ។">ត្រូវការ Backend HTTPS និង TradingView Webhook ដើម្បីទទួល BUY/SELL ពិត។ កុំបញ្ចូលលេខសម្ងាត់ Broker នៅទីនេះ។</p></section></main><footer>GOLD AI ANALYZER PRO · Educational tool only · Verify setups before trading.</footer>
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>GOLD & MARKET PRO</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#080e19;--panel:#111b2c;--panel2:#0d1727;--line:#26344c;--muted:#9aabc4;--txt:#eef4ff;--gold:#e8bd5b;--green:#36c98a;--red:#ff6c78}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#0c1524;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.04em}.logo{width:34px;height:34px;display:grid;place-items:center;background:var(--gold);color:#17120a;border-radius:10px;font-weight:900}
+.sub{font-size:10px;color:var(--muted);font-weight:500;letter-spacing:.1em}.status{font-size:11px;color:#8de5b5;background:#10291f;border:1px solid #24543b;padding:6px 9px;border-radius:30px}
+nav{display:flex;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel2);overflow:auto}
+button,.btn{background:#1a2940;color:var(--txt);border:1px solid #34445f;border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer;white-space:nowrap}
+button.active{background:#5b4822;border-color:var(--gold);color:#ffe6a8}button.primary{background:var(--gold);color:#1a1509;border-color:var(--gold);font-weight:750}
+main{max-width:1500px;margin:auto;padding:14px}.view{display:none}.view.active{display:block}
+.toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+select,input{background:#0c1728;border:1px solid #33445e;border-radius:8px;color:var(--txt);padding:9px;min-width:0}
+.chartbox{height:min(70vh,760px);min-height:430px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#101a2a}
+#tvchart{height:100%;width:100%}.muted{color:var(--muted);font-size:12px}.notice{margin-top:10px;padding:10px 12px;border:1px solid #4a3e24;background:#211c12;color:#e8d9b5;border-radius:9px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px}.card h3{margin:0 0 8px;font-size:14px}.big{font-size:23px;font-weight:800}.green{color:var(--green)}.red{color:var(--red)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}.field{display:flex;flex-direction:column;gap:5px;min-width:130px}.field label{font-size:11px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+#results{overflow:auto;margin-top:12px}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+footer{padding:16px;text-align:center;color:#73839d;font-size:11px}
+@media(max-width:700px){main{padding:9px}.grid{grid-template-columns:1fr 1fr}.chartbox{height:65vh;min-height:410px}header{padding:0 11px}.brand{font-size:13px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.status{font-size:10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">G</div><div>GOLD & MARKET PRO<div class="sub">PERSONAL TRADING WORKSPACE · FREE MVP</div></div></div>
+ <span class="status">● PERSONAL</span>
+</header>
+<nav>
+ <button class="tab active" data-view="chart">📈 Chart</button>
+ <button class="tab" data-view="backtest">🧪 Backtesting</button>
+ <button class="tab" data-view="guide">📘 Guide</button>
+</nav>
+<main>
+<section id="chart" class="view active">
+ <div class="toolbar">
+  <div><strong id="symbolTitle">OANDA:XAUUSD</strong><div class="muted">TradingView interactive chart</div></div>
+  <div class="row">
+   <select id="symbol">
+    <option value="OANDA:XAUUSD">Gold · XAUUSD</option><option value="OANDA:EURUSD">EURUSD</option><option value="OANDA:GBPUSD">GBPUSD</option><option value="OANDA:USDJPY">USDJPY</option><option value="BINANCE:BTCUSDT">Bitcoin · BTCUSDT</option><option value="BINANCE:ETHUSDT">Ethereum · ETHUSDT</option><option value="NASDAQ:AAPL">Apple · AAPL</option><option value="NASDAQ:NVDA">NVIDIA · NVDA</option><option value="SP:SPX">S&P 500</option>
+   </select>
+  </div>
+ </div>
+ <div class="chartbox"><div id="tvchart"></div></div>
+ <div class="notice">ក្រាហ្វនេះភ្ជាប់ពី TradingView ហើយត្រូវការ Internet។ ទិន្នន័យ Live/ពន្យារពេល និងឧបករណ៍ដែលមាន អាស្រ័យលើ symbol និងសិទ្ធិទិន្នន័យរបស់ TradingView។ នេះមិនមែនជា TradingView Premium ទេ។</div>
+</section>
+<section id="backtest" class="view">
+ <h2 style="margin:3px 0 5px">Backtesting · CSV data</h2>
+ <p class="muted">នាំចូលទិន្នន័យ OHLC របស់អ្នក (CSV) រួចសាកល្បងយុទ្ធសាស្ត្រ Moving Average Crossover។ ដំណើរការនៅក្នុង Browser មិនផ្ញើឯកសារទៅ Server ទេ។</p>
+ <div class="card" style="margin:12px 0">
+  <div class="row">
+   <div class="field" style="flex:1"><label>CSV file (Date, Open, High, Low, Close)</label><input id="csvFile" type="file" accept=".csv,text/csv"></div>
+   <div class="field"><label>Fast MA</label><input id="fast" type="number" min="2" value="10"></div>
+   <div class="field"><label>Slow MA</label><input id="slow" type="number" min="3" value="30"></div>
+   <div class="field"><label>Starting balance ($)</label><input id="balance" type="number" min="1" value="1000"></div>
+   <div class="field"><label>Risk per trade (%)</label><input id="risk" type="number" min="0.1" max="5" step="0.1" value="1"></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="primary" id="runTest">Run backtest</button><button id="sample">Load sample data</button><span class="muted" id="fileInfo">No data loaded</span></div>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>Final balance</h3><div class="big" id="final">$—</div></div>
+  <div class="card"><h3>Win rate</h3><div class="big" id="win">—</div></div>
+  <div class="card"><h3>Closed trades</h3><div class="big" id="count">—</div></div>
+  <div class="card"><h3>Net P/L</h3><div class="big" id="pnl">$—</div></div>
+  <div class="card"><h3>Profit factor</h3><div class="big" id="pf">—</div></div>
+  <div class="card"><h3>Max drawdown</h3><div class="big" id="dd">—</div></div>
+ </div>
+ <div id="results"><div class="empty">សូម Upload CSV ឬចុច “Load sample data” ដើម្បីសាកល្បង។</div></div>
+ <div class="notice">ការសាកល្បងនេះជាគំរូសិក្សា៖ បើក Long ពេល Fast MA កាត់ឡើង Slow MA និងបិទពេលកាត់ចុះ។ មិនទាន់រាប់ Spread, Commission, Slippage ឬ Swap ទេ។ លទ្ធផលអតីតកាលមិនធានាលទ្ធផលអនាគតឡើយ។</div>
+</section>
+<section id="guide" class="view">
+ <h2 style="margin-top:3px">របៀបប្រើ</h2>
+ <div class="grid">
+  <div class="card"><h3>1 · មើលក្រាហ្វ</h3><p class="muted">ជ្រើស Gold, Forex, Crypto ឬភាគហ៊ុនក្នុងបញ្ជី។ អាចប្ដូរ timeframe និងប្រើឧបករណ៍ដែល TradingView ផ្ដល់ក្នុង Widget។</p></div>
+  <div class="card"><h3>2 · Backtesting</h3><p class="muted">ប្រើ CSV មានជួរឈរ Date, Open, High, Low, Close។ តម្លៃអាចមានឈ្មោះជួរឈរអក្សរតូច/ធំបាន។ ចុច Run backtest។</p></div>
+  <div class="card"><h3>3 · ដំឡើងជា App</h3><p class="muted">ដាក់ Website លើ HTTPS hosting ជាមុន (ឧ. GitHub Pages)។ បន្ទាប់មកបើកតាម Browser ហើយជ្រើស Add to Home Screen / Install App។</p></div>
+ </div>
+ <div class="notice">ជំនាន់នេះជាគំរូដំបូង។ មិនមាន Broker login, order execution, cloud sync ឬការធានាថាទិន្នន័យគ្រប់ទីផ្សារ free/live ទេ។ កុំផ្ញើ password ឬ API key មកក្នុងឯកសារ។</div>
+</section>
+</main>
+<footer>GOLD & MARKET PRO · Independent personal project · Not affiliated with TradingView</footer>
 <script>
-let lang='km', $=id=>document.getElementById(id);$('lang').onclick=()=>{lang=lang==='km'?'en':'km';document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);$('lang').textContent=lang==='km'?'ខ្មែរ / EN':'English / ខ្មែរ'};$('tf').onchange=()=>{let u=new URL($('tv').src);u.searchParams.set('interval',$('tf').value);$('tv').src=u.toString()};$('save').onclick=()=>{let v=$('api').value.trim().replace(/\/+$/,'');if(!v.startsWith('https://')){$('msg').textContent='HTTPS URL required';return}localStorage.setItem('goldApi',v);$('msg').textContent='Saved';load()};async function load(){let a=localStorage.getItem('goldApi');if(!a){$('conn').textContent='DEMO / NOT CONNECTED';return}try{let r=await fetch(a+'/latest');if(!r.ok)throw 0;let d=await r.json();$('conn').textContent='CONNECTED';$('side').textContent=d.side||'NO SIGNAL';$('side').style.color=d.side==='BUY'?'#36d399':d.side==='SELL'?'#fb7185':'#f2c66d';$('entry').value=d.entry??'—';$('sl').value=d.sl??'—';$('tp').value=d.tp??'—';$('trend').textContent=d.trend||'—';$('structure').textContent=d.structure||'—';$('liq').textContent=d.liquidity||'—';$('updated').textContent=d.time||'No alert yet'}catch(e){$('conn').textContent='SERVER OFFLINE';$('msg').textContent='Cannot connect'}}$('refresh').onclick=load;if(localStorage.getItem('goldApi'))$('api').value=localStorage.getItem('goldApi');load();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+const tabs=document.querySelectorAll('.tab');
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(b.dataset.view).classList.add('active');}));
+function loadTV(symbol){
+ document.getElementById('symbolTitle').textContent=symbol;
+ const host=document.getElementById('tvchart');host.innerHTML='';
+ const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';s.async=true;
+ s.innerHTML=JSON.stringify({autosize:true,symbol,interval:'15',timezone:'Asia/Phnom_Penh',theme:'dark',style:'1',locale:'en',allow_symbol_change:true,calendar:false,hide_side_toolbar:false,withdateranges:true,details:true,hotlist:false,save_image:true,studies:['Volume@tv-basicstudies'],support_host:'https://www.tradingview.com'});
+ host.appendChild(s);
+}
+document.getElementById('symbol').addEventListener('change',e=>loadTV(e.target.value));loadTV('OANDA:XAUUSD');
+let rows=[];
+function parseCSV(text){
+ const lines=text.trim().split(/\r?\n/).filter(Boolean);if(lines.length<3)throw Error('CSV ត្រូវមាន header និងយ៉ាងហោចណាស់ 2 rows');
+ const headers=lines[0].split(',').map(x=>x.trim().replace(/^"|"$/g,'').toLowerCase());
+ const idx=(names)=>headers.findIndex(h=>names.includes(h));
+ const di=idx(['date','time','datetime','timestamp']),oi=idx(['open']),hi=idx(['high']),li=idx(['low']),ci=idx(['close']);
+ if([oi,hi,li,ci].some(x=>x<0))throw Error('រកមិនឃើញ columns Open, High, Low, Close');
+ return lines.slice(1).map(line=>{const c=line.split(',').map(x=>x.trim().replace(/^"|"$/g,''));return {date:di>=0?c[di]:'',open:+c[oi],high:+c[hi],low:+c[li],close:+c[ci]};}).filter(r=>[r.open,r.high,r.low,r.close].every(Number.isFinite)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+}
+document.getElementById('csvFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{rows=parseCSV(await f.text());document.getElementById('fileInfo').textContent=`${f.name} · ${rows.length} candles`;}catch(err){alert(err.message);}});
+function smaAt(i,n){let sum=0;for(let j=i-n+1;j<=i;j++)sum+=rows[j].close;return sum/n;}
+function run(){
+ if(rows.length<5){alert('សូម Upload CSV ឬ Load sample data ជាមុន');return;}
+ const fast=+document.getElementById('fast').value,slow=+document.getElementById('slow').value;
+ let balance=+document.getElementById('balance').value,risk=+document.getElementById('risk').value/100;
+ if(!(fast>=2&&slow>fast&&slow<rows.length&&balance>0&&risk>0)){alert('សូមពិនិត្យ Fast MA, Slow MA, Balance និង Risk');return;}
+ const start=balance;let position=null,trades=[],equity=[balance],peak=balance,maxDD=0;
+ for(let i=slow;i<rows.length;i++){
+  const fp=smaAt(i-1,fast),sp=smaAt(i-1,slow),fc=smaAt(i,fast),sc=smaAt(i,slow);
+  if(!position&&fp<=sp&&fc>sc){position={entry:rows[i].close,qty:(balance*risk)/(rows[i].close*0.01),date:rows[i].date};}
+  else if(position&&fp>=sp&&fc<sc){const pnl=(rows[i].close-position.entry)*position.qty;balance+=pnl;trades.push({entryDate:position.date,exitDate:rows[i].date,entry:position.entry,exit:rows[i].close,pnl});position=null;}
+  equity.push(balance);peak=Math.max(peak,balance);maxDD=Math.max(maxDD,(peak-balance)/peak);
+ }
+ const wins=trades.filter(t=>t.pnl>0),losses=trades.filter(t=>t.pnl<0),grossWin=wins.reduce((s,t)=>s+t.pnl,0),grossLoss=Math.abs(losses.reduce((s,t)=>s+t.pnl,0)),net=balance-start;
+ const fmt=n=>'$'+n.toFixed(2);
+ document.getElementById('final').textContent=fmt(balance);document.getElementById('win').textContent=(trades.length?wins.length/trades.length*100:0).toFixed(1)+'%';document.getElementById('count').textContent=trades.length;
+ document.getElementById('pnl').textContent=fmt(net);document.getElementById('pnl').className='big '+(net>=0?'green':'red');document.getElementById('pf').textContent=grossLoss? (grossWin/grossLoss).toFixed(2):'—';document.getElementById('dd').textContent=(maxDD*100).toFixed(2)+'%';
+ const body=trades.slice().reverse().map(t=>`<tr><td>${t.entryDate||'—'}</td><td>${t.exitDate||'—'}</td><td>${t.entry.toFixed(4)}</td><td>${t.exit.toFixed(4)}</td><td class="${t.pnl>=0?'green':'red'}">${fmt(t.pnl)}</td></tr>`).join('');
+ document.getElementById('results').innerHTML=trades.length?`<table><thead><tr><th>Entry date</th><th>Exit date</th><th>Entry</th><th>Exit</th><th>P/L</th></tr></thead><tbody>${body}</tbody></table>`:'<div class="empty">មិនមាន trade បិទក្នុងទិន្នន័យនេះទេ។ សាកល្បងកែ MA ឬប្រើទិន្នន័យផ្សេង។</div>';
+}
+document.getElementById('runTest').addEventListener('click',run);
+document.getElementById('sample').addEventListener('click',()=>{rows=[];let p=2300;for(let i=0;i<420;i++){p+=(Math.sin(i/13)*1.7+Math.sin(i/5)*.8+(i%95<48?.12:-.10));let o=p+(Math.random()-.5)*1.2,c=p+(Math.random()-.5)*1.2;rows.push({date:new Date(Date.UTC(2025,0,1+i)).toISOString().slice(0,10),open:o,high:Math.max(o,c)+Math.random(),low:Math.min(o,c)-Math.random(),close:c});p=c;}document.getElementById('fileInfo').textContent='Sample demo · 420 candles';run();});
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
